@@ -1,0 +1,45 @@
+## Build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.xml
+*.config
+*.nupkg
+*.snk
+[Oo]bj/
+[Bb]in/
+[Rr]elease/
+[Dd]ebug/
+
+## Visual Studio
+.vs/
+*.csproj.user
+*.sln.ide
+*.DotSettings.user
+
+## macOS
+.DS_Store
+
+## JetBrains Rider
+.idea/
+
+## Test coverage
+coverage/
+*.coverage
+
+## Temporary / logs
+*.log
+temp/
+tmp/
+*.tmp
+
+## Presets / user data (do not commit user-specific presets)
+src/**/presets/*.user.json
+
+## Publish output
+publish/

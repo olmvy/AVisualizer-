@@ -1,0 +1,81 @@
+name: Windows Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ published ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore OLMVY.sln
+
+      - name: Build solution (Release, Windows x64)
+        run: dotnet build OLMVY.sln -c Release
+
+      - name: Run tests
+        run: dotnet test OLMVY.sln -c Release --no-restore --verbosity normal
+
+      - name: Publish Windows x64 self-contained
+        run: dotnet publish src/OLMVY.App/OLMVY.App.csproj -c Release -r win-x64 --self-contained true
+
+      - name: Package release artifacts
+        run: |
+          Compress-Archive -Path "src\OLMVY.App\bin\Release\net10.0-windows\win-x64\publish\*" -DestinationPath "OLMVY.Visualizer.win-x64.zip"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: olmvy-visualizer-win-x64
+          path: OLMVY.Visualizer.win-x64.zip
+          retention-days: 30
+
+  release-upload:
+    needs: build-and-test
+    if: github.event_name == 'release' && github.event.action == 'published'
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore and build
+        run: |
+          dotnet restore OLMVY.sln
+          dotnet build OLMVY.sln -c Release
+
+      - name: Publish Windows x64 self-contained
+        run: dotnet publish src/OLMVY.App/OLMVY.App.csproj -c Release -r win-x64 --self-contained true
+
+      - name: Package release artifacts
+        run: |
+          Compress-Archive -Path "src\OLMVY.App\bin\Release\net10.0-windows\win-x64\publish\*" -DestinationPath "OLMVY.Visualizer.win-x64.zip"
+
+      - name: Upload release asset
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: OLMVY.Visualizer.win-x64.zip
+          asset_name: OLMVY-Visualizer-win-x64.zip
+          asset_content_type: application/zip

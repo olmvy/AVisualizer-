@@ -1,0 +1,33 @@
+<Page x:Class="OLMVY.App.Views.SidebarView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+      xmlns:vm="clr-namespace:OLMVY.App.ViewModels"
+      mc:Ignorable="d"
+      d:DesignHeight="450" d:DesignWidth="240"
+      d:DataContext="{d:DesignInstance Type=vm:MainViewModel, IsDesignTimeCreatable=False}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12">
+            <TextBlock Text="MENU" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,16" />
+            <Button Content="Overview" Style="{StaticResource SidebarButton}" />
+            <Button Content="Visualizers" Style="{StaticResource SidebarButton}" />
+            <Button Content="Audio Sources" Style="{StaticResource SidebarButton}" />
+            <Button Content="Presets" Style="{StaticResource SidebarButton}" />
+            <Button Content="Settings" Style="{StaticResource SidebarButton}" />
+
+            <Separator Margin="0,24" />
+
+            <TextBlock Text="AUDIO SOURCE" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8" />
+            <ComboBox ItemsSource="{Binding AudioDevices}" SelectedValue="{Binding SelectedDeviceId}"
+                      SelectedValuePath="Id" DisplayMemberPath="Name"
+                      Margin="0,0,0,8" />
+
+            <Separator Margin="0,24" />
+
+            <TextBlock Text="PLAYBACK STATE" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8" />
+            <TextBlock Text="{Binding PlaybackState}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" />
+            <TextBlock Text="{Binding CurrentTrack}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

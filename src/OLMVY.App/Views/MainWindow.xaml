@@ -1,0 +1,54 @@
+<Window x:Class="OLMVY.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:OLMVY.App.Views"
+        mc:Ignorable="d"
+        Title="{Binding Title}"
+        Width="1400" Height="900"
+        MinWidth="1000" MinHeight="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />       <!-- Top Nav -->
+            <RowDefinition Height="*" />        <!-- Main content -->
+            <RowDefinition Height="64" />       <!-- Bottom timeline + player -->
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />   <!-- Left Sidebar -->
+            <ColumnDefinition Width="*" />      <!-- Main Visualizer -->
+            <ColumnDefinition Width="320" />    <!-- Right Inspector -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Top Navigation Bar -->
+        <Border Grid.Row="0" Grid.ColumnSpan="3" Style="{StaticResource TopNavBorder}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" Style="{StaticResource BrandText}" Margin="16,0,0,0" />
+                <Separator Style="{StaticResource TopNavSeparator}" Margin="24,0" />
+                <TextBlock Text="Native Audio Visualization" Style="{StaticResource NavText}" Margin="8,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Left Sidebar -->
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource SidebarBorder}">
+            <views:SidebarView DataContext="{Binding}" />
+        </Border>
+
+        <!-- Main Visualizer Canvas -->
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CanvasBorder}">
+            <views:VisualizerView />
+        </Border>
+
+        <!-- Right Effects Inspector -->
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource InspectorBorder}">
+            <views:EffectsInspectorView DataContext="{Binding}" />
+        </Border>
+
+        <!-- Bottom Audio Player + Timeline -->
+        <Border Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource BottomBarBorder}">
+            <views:AudioPlayerView DataContext="{Binding}" />
+        </Border>
+    </Window>
+</Window>

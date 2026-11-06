@@ -1,0 +1,47 @@
+<Page x:Class="OLMVY.App.Views.AudioPlayerView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="64" d:DesignWidth="1400"
+      Background="{StaticResource BgPanelBrush}">
+    <Grid Margin="16,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />   <!-- Controls -->
+            <ColumnDefinition Width="*" />      <!-- Timeline -->
+            <ColumnDefinition Width="Auto" />   <!-- Track info -->
+            <ColumnDefinition Width="Auto" />   <!-- Source selection -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Playback Controls -->
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Content="&#x25B6;" Width="32" Height="32" Style="{StaticResource SidebarButton}"
+                    Command="{Binding PlayCommand}" ToolTip="Play" />
+            <Button Content="&#x25A0;" Width="32" Height="32" Style="{StaticResource SidebarButton}"
+                    Command="{Binding PauseCommand}" ToolTip="Pause" />
+            <Button Content="&#x2590;&#x258A;" Width="32" Height="32" Style="{StaticResource SidebarButton}"
+                    Command="{Binding StopCommand}" ToolTip="Stop" />
+        </StackPanel>
+
+        <!-- Timeline Slider -->
+        <Slider x:Name="TimelineSlider" Grid.Column="1" VerticalAlignment="Center" Margin="16,0"
+                Value="{Binding PositionSeconds}" Maximum="{Binding DurationSeconds}" />
+
+        <!-- Track Info -->
+        <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="16,0,0,0">
+            <TextBlock Text="{Binding CurrentTrack}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="Bold" />
+            <TextBlock Text="{Binding PositionText}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" />
+            <TextBlock Text="{Binding DurationText}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="4,0,0,0" />
+        </StackPanel>
+
+        <!-- Source Selection -->
+        <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="16,0,0,0">
+            <TextBlock Text="Source:" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4" />
+            <Button Content="File" Style="{StaticResource SidebarButton}" Margin="0,0,4,0" Width="60"
+                    Command="{Binding SwitchToFileCommand}" ToolTip="File playback" />
+            <Button Content="Live" Style="{StaticResource SidebarButton}" Margin="4,0,0,0" Width="60"
+                    Command="{Binding SwitchToLiveCommand}" ToolTip="Live system audio" />
+        </StackPanel>
+    </Grid>
+</Page>
