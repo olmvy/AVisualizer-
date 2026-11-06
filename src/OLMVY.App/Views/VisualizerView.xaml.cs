@@ -22,6 +22,7 @@ public partial class VisualizerView : Page
     // from system time adjustments.
     private long _lastFrameTimestamp = 0;
     private readonly double _timestampFrequency = 1.0 / Stopwatch.Frequency;
+    private bool _audioSubscribed;
 
     public VisualizerView()
     {
@@ -37,9 +38,6 @@ public partial class VisualizerView : Page
         _analysis = App.Services?.GetRequiredService<IAudioAnalysisService>()
             ?? throw new InvalidOperationException("IAudioAnalysisService not registered.");
         _logger = App.Services?.GetService<ILoggerAdapter>();
-
-        // Subscribe to audio analysis frames so effects receive fresh audio data.
-        _analysis.FrameReady += OnAudioFrameReady;
 
         // Hook into the OpenTK.Wpf render lifecycle so OpenGL calls
         // occur with the correct context current.
@@ -105,13 +103,28 @@ public partial class VisualizerView : Page
             var handle = new WindowInteropHelper(mainWindow).Handle;
             _renderer.Start(handle);
             _glContextValid = true;
+
+            // Re-subscribe to audio frames when the view becomes active again.
+            // Guard against duplicate subscriptions if Loaded fires more than once.
+            if (!_audioSubscribed)
+            {
+                _analysis.FrameReady += OnAudioFrameReady;
+                _audioSubscribed = true;
+            }
         };
 
         _glControl.Unloaded += (s, e) =>
         {
-            _analysis.FrameReady -= OnAudioFrameReady;
+            // Stop rendering first so no further GL work is queued.
             _renderer.Stop();
             _glContextValid = false;
+
+            // Unsubscribe from audio frames when the view becomes inactive.
+            if (_audioSubscribed)
+            {
+                _analysis.FrameReady -= OnAudioFrameReady;
+                _audioSubscribed = false;
+            }
         };
     }
 

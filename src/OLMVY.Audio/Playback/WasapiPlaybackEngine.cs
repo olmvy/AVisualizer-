@@ -1,6 +1,7 @@
 namespace OLMVY.Audio.Playback;
 
 using NAudio.Wave;
+using NAudio.Wave.SampleProviders;
 using OLMVY.Core.Audio;
 using OLMVY.Core.Analysis;
 using OLMVY.Core.Infrastructure;

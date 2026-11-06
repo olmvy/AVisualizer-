@@ -47,7 +47,7 @@ public sealed class ParticleBuffer : IDisposable
         {
             fixed (Particle* p = particles)
             {
-                GL.BufferData(BufferTarget.ArrayBuffer, _instanceCount * Particle.Stride, p, BufferUsageHint.StreamDraw);
+                GL.BufferData(BufferTarget.ArrayBuffer, _instanceCount * Particle.Stride, (IntPtr)p, BufferUsageHint.StreamDraw);
             }
         }
         GL.BindBuffer(BufferTarget.ArrayBuffer, 0);

@@ -60,9 +60,11 @@ public sealed class VisualizerEngine : IRenderService, IDisposable
 
     public void Stop()
     {
-        // Dispose GPU resources. MakeCurrent is a no-op with GlWpfControl but
-        // is the correct call pattern before touching GL state.
-        _glContext.MakeCurrent();
+        // Dispose the active effect's GPU resources while the OpenGL context
+        // may still be current (e.g. called from GlWpfControl.Unloaded before
+        // context destruction). If the context is no longer current, the GL
+        // calls inside Dispose() will fail safely and are caught here; the
+        // context destruction itself releases remaining GPU resources.
         if (_activeEffect != null)
         {
             try { _activeEffect.Dispose(); } catch { }
@@ -84,7 +86,7 @@ public sealed class VisualizerEngine : IRenderService, IDisposable
 
     private void SetEffectInternal(string effectTypeId)
     {
-        var effect = effectTypeId switch
+        var effect = (IVisualEffect)(effectTypeId switch
         {
             "RadialSpectrum" => new RadialSpectrumEffect(_logger),
             "Particles" => new ParticleEffect(_logger),
@@ -92,7 +94,7 @@ public sealed class VisualizerEngine : IRenderService, IDisposable
             "Tunnel" => new TunnelEffect(),
             "Waveform" => new WaveformEffect(),
             _ => throw new NotSupportedException($"Unknown effect type: {effectTypeId}")
-        };
+        });
 
         // Dispose the previous effect while the OpenGL context is current.
         if (_activeEffect != null)

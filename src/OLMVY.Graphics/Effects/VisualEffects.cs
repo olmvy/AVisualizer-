@@ -3,6 +3,7 @@ namespace OLMVY.Graphics.Effects;
 using OLMVY.Core.Audio;
 using OLMVY.Core.Infrastructure;
 using OLMVY.Core.Visualization;
+using OLMVY.Graphics.Camera;
 using OLMVY.Graphics.Particles;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
@@ -248,7 +249,7 @@ void main(){
             p.Position.Y += (float)(_random.NextDouble() - 0.5) * 0.01f * _config.Speed;
             if (beat) p.Position.Z += bass * 0.3f;
             p.Position.Z -= 0.02f * _config.Speed;
-            if (p.Position.Z < -15) p.Position = RandomParticle();
+            if (p.Position.Z < -15) p.Position = RandomParticle().Position;
             _particles[i] = p;
         }
         _particleBuffer.Update(_particles, _particles.Length);
@@ -684,7 +685,12 @@ void main(){
     {
         if (!_initialized || _waveform.Length == 0) return;
         GL.UseProgram(_program);
-        GL.Uniform3(_locColor, _config.Color);
+        GL.Uniform3(
+            _locColor,
+            _config.Color.X,
+            _config.Color.Y,
+            _config.Color.Z
+        );
         GL.BindVertexArray(_vao);
         GL.DrawArrays(PrimitiveType.LineStrip, 0, _waveform.Length);
         GL.BindVertexArray(0);
