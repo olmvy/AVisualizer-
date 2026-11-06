@@ -2,6 +2,8 @@ namespace OLMVY.Export;
 
 using OLMVY.Core.Infrastructure;
 using OLMVY.Core.Interfaces;
+using OLMVY.Export.FFmpeg;
+using OLMVY.Export.Encoding;
 
 /// <summary>
 /// High-level export service implementing IExportService.

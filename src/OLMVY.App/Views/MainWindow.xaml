@@ -50,5 +50,6 @@
         <Border Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource BottomBarBorder}">
             <views:AudioPlayerView DataContext="{Binding}" />
         </Border>
-    </Window>
+    </Grid>
 </Window>
+

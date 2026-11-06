@@ -4,6 +4,7 @@ using FluentAssertions;
 using OLMVY.Audio.DSP;
 using OLMVY.Core.Analysis;
 using OLMVY.Core.Audio;
+using OLMVY.Core.Presets;
 using Xunit;
 
 /// <summary>
