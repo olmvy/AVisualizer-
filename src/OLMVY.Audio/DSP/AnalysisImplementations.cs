@@ -37,7 +37,7 @@ public sealed class FrequencyBandAnalyzer : IFrequencyBandAnalyzer
         for (int i = start; i < end; i++) sum += spectrum[i];
         // Normalize: energy per bin, log-scaled to 0-1
         float avg = sum / MathF.Max(1, end - start);
-        return MathF.Clamp((float)Math.Clamp((double)(avg * 4f), 0d, 1d), 0f, 1f);
+        return Math.Clamp(avg * 4f, 0f, 1f);
     }
 }
 
@@ -60,7 +60,7 @@ public sealed class AmplitudeAnalyzer : IAmplitudeAnalyzer
         }
 
         float rms = MathF.Sqrt(sumSquares / samples.Length);
-        return ((float)Math.Clamp((double)(rms * 2f), 0d, 1d), MathF.Clamp(peak, 0f, 1f));
+        return ((float)Math.Clamp((double)(rms * 2f), 0d, 1d), Math.Clamp(peak, 0f, 1f));
     }
 }
 

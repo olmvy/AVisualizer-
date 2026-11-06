@@ -210,7 +210,7 @@ public sealed class OfflineAudioAnalyzer : IDisposable
         {
             int baseOffset = i * _frameSize;
             float sample;
-            if (_waveFormat.WaveFormatTag == WaveFormatEncoding.IeeeFloat)
+            if (_waveFormat.Encoding == WaveFormatEncoding.IeeeFloat)
             {
                 sample = BitConverter.ToSingle(buffer, baseOffset);
             }
