@@ -1,6 +1,7 @@
 namespace OLMVY.Core.Interfaces;
 
 using NAudio.Wave;
+using OLMVY.Core.Audio;
 
 /// <summary>
 /// Audio source mode: file playback or live loopback capture.

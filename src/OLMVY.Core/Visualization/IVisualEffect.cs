@@ -1,5 +1,7 @@
 namespace OLMVY.Core.Visualization;
 
+using OLMVY.Core.Audio;
+
 /// <summary>
 /// Configuration for a visual effect.
 /// </summary>

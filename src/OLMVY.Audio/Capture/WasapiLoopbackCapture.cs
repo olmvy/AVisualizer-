@@ -10,23 +10,6 @@ using System;
 using System.Linq;
 
 /// <summary>
-/// Event arguments for raw PCM data captured from WASAPI loopback.
-/// </summary>
-public sealed class RawPcmCapturedEventArgs : EventArgs
-{
-    public byte[] Buffer { get; }
-    public int BytesRecorded { get; }
-    public WaveFormat WaveFormat { get; }
-
-    public RawPcmCapturedEventArgs(byte[] buffer, int bytesRecorded, WaveFormat waveFormat)
-    {
-        Buffer = buffer;
-        BytesRecorded = bytesRecorded;
-        WaveFormat = waveFormat;
-    }
-}
-
-/// <summary>
 /// Captures system audio using Windows WASAPI loopback capture.
 /// Runs on a dedicated capture thread and never blocks the UI or render threads.
 /// </summary>
