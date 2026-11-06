@@ -12,7 +12,7 @@ public class VisualizerEngineEffectTests
         var validEffects = new[] { "RadialSpectrum", "Particles", "FluidWaves", "Tunnel", "Waveform" };
         validEffects.Should().HaveCount(5);
         validEffects.Should().NotContainNulls();
-        validEffects.Should().NotContainDuplicates();
+        validEffects.Should().HaveCount(validEffects.Distinct().Count());
     }
 }
 

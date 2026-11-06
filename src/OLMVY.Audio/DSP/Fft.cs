@@ -104,9 +104,9 @@ public static class Fft
                 float wReal = 1f, wImag = 0f;
                 float sReal = MathF.Cos(angleStep), sImag = MathF.Sin(angleStep);
                 int half = len / 2;
-                for (int j = 0; j < half; j++)
+                for (int m = 0; m < half; m++)
                 {
-                    int k = i + j;
+                    int k = i + m;
                     int l = k + half;
                     float tr = wReal * real[l] - wImag * imag[l];
                     float ti = wReal * imag[l] + wImag * real[l];

@@ -190,7 +190,7 @@ public sealed class WasapiLoopbackCaptureService : IAudioSourceService, IAudioCa
             RawPcmCaptured?.Invoke(this, new RawPcmCapturedEventArgs(e.Buffer, e.BytesRecorded, waveFormat));
 
             // Handle IEEE float and 16-bit PCM device formats.
-            int bytesPerSample = waveFormat.WaveFormatTag == WaveFormatEncoding.IeeeFloat ? 4 : 2;
+            int bytesPerSample = waveFormat.Encoding == WaveFormatEncoding.IeeeFloat ? 4 : 2;
             int frameSize = bytesPerSample * _channelCount; // bytes per frame (all channels)
             int frames = e.BytesRecorded / frameSize;
 
@@ -200,7 +200,7 @@ public sealed class WasapiLoopbackCaptureService : IAudioSourceService, IAudioCa
             {
                 float sample;
                 int baseOffset = f * frameSize;
-                if (waveFormat.WaveFormatTag == WaveFormatEncoding.IeeeFloat)
+                if (waveFormat.Encoding == WaveFormatEncoding.IeeeFloat)
                 {
                     sample = BitConverter.ToSingle(e.Buffer, baseOffset);
                 }

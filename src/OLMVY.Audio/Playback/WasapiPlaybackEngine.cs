@@ -1,5 +1,6 @@
 namespace OLMVY.Audio.Playback;
 
+using NAudio.CoreAudioApi;
 using NAudio.Wave;
 using NAudio.Wave.SampleProviders;
 using OLMVY.Core.Audio;
@@ -224,7 +225,7 @@ public sealed class WasapiPlaybackEngine : IAudioSourceService, IDisposable
     {
         if (_disposed) return;
         Stop();
-        _sampleChannel?.Dispose();
+        _sampleChannel = null;
         _playbackStream?.Dispose();
         _analysisStream?.Dispose();
         _outputDevice?.Dispose();

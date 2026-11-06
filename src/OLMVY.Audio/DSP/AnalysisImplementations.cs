@@ -31,13 +31,13 @@ public sealed class FrequencyBandAnalyzer : IFrequencyBandAnalyzer
 
     private static float BandEnergy(float[] spectrum, int bins, float nyquist, float minHz, float maxHz)
     {
-        int start = (int)MathF.Clamp(minHz / nyquist * bins, 0, bins - 1);
-        int end = (int)MathF.Clamp(maxHz / nyquist * bins, start + 1, bins);
+        int start = (int)Math.Clamp(minHz / nyquist * bins, 0, bins - 1);
+        int end = (int)Math.Clamp(maxHz / nyquist * bins, start + 1, bins);
         float sum = 0f;
         for (int i = start; i < end; i++) sum += spectrum[i];
         // Normalize: energy per bin, log-scaled to 0-1
         float avg = sum / MathF.Max(1, end - start);
-        return MathF.Clamp(avg * 4f, 0f, 1f);
+        return MathF.Clamp((float)Math.Clamp((double)(avg * 4f), 0d, 1d), 0f, 1f);
     }
 }
 
@@ -60,7 +60,7 @@ public sealed class AmplitudeAnalyzer : IAmplitudeAnalyzer
         }
 
         float rms = MathF.Sqrt(sumSquares / samples.Length);
-        return (MathF.Clamp(rms * 2f, 0f, 1f), MathF.Clamp(peak, 0f, 1f));
+        return ((float)Math.Clamp((double)(rms * 2f), 0d, 1d), MathF.Clamp(peak, 0f, 1f));
     }
 }
 

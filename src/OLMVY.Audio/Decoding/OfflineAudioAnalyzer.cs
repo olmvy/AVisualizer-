@@ -78,7 +78,7 @@ public sealed class OfflineAudioAnalyzer : IDisposable
 
         _sampleRate = waveFormat.SampleRate;
         _channels = waveFormat.Channels;
-        _bytesPerSample = waveFormat.WaveFormatTag == WaveFormatEncoding.IeeeFloat ? 4 : 2;
+        _bytesPerSample = waveFormat.Encoding == WaveFormatEncoding.IeeeFloat ? 4 : 2;
         _frameSize = _bytesPerSample * _channels;
 
         var fileInfo = new FileInfo(tempPcmPath);
