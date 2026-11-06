@@ -6,6 +6,7 @@ using OLMVY.Core.Audio;
 using OLMVY.Core.Analysis;
 using OLMVY.Core.Infrastructure;
 using OLMVY.Core.Interfaces;
+using PlaybackState = OLMVY.Core.Interfaces.PlaybackState;
 using System;
 using System.Linq;
 
@@ -99,6 +100,20 @@ public sealed class WasapiLoopbackCaptureService : IAudioSourceService, IAudioCa
     public void SwitchToFile(string filePath) => throw new NotSupportedException("Use file playback service for files.");
 
     public void StartCapture(string? deviceId = null)
+    {
+        StartCaptureImpl(deviceId);
+    }
+
+    /// <summary>
+    /// Parameterless implementation of IAudioCaptureSource.StartCapture(),
+    /// delegating to the device-selection overload.
+    /// </summary>
+    public void StartCapture()
+    {
+        StartCaptureImpl(null);
+    }
+
+    private void StartCaptureImpl(string? deviceId)
     {
         try
         {

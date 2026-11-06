@@ -6,6 +6,7 @@ using OLMVY.Core.Analysis;
 using OLMVY.Core.Infrastructure;
 using OLMVY.Core.Interfaces;
 using OLMVY.Audio.Decoding;
+using PlaybackState = OLMVY.Core.Interfaces.PlaybackState;
 using System;
 using System.IO;
 

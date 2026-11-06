@@ -1,5 +1,7 @@
 namespace OLMVY.Audio.DSP;
 
+using OLMVY.Core.Analysis;
+using OLMVY.Core.Interfaces;
 using System;
 using System.Collections.Generic;
 

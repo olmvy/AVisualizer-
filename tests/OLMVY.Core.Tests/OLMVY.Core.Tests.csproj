@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\OLMVY.Core\OLMVY.Core.csproj" />
+    <ProjectReference Include="..\..\src\OLMVY.Audio\OLMVY.Audio.csproj" />
   </ItemGroup>
 
 </Project>

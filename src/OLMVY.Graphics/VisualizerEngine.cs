@@ -4,6 +4,8 @@ using OLMVY.Core.Audio;
 using OLMVY.Core.Infrastructure;
 using OLMVY.Core.Interfaces;
 using OLMVY.Core.Visualization;
+using OLMVY.Graphics.Effects;
+using OLMVY.Graphics.OpenGL;
 using OpenTK.Graphics.OpenGL4;
 using System;
 using System.Collections.Concurrent;

@@ -1,6 +1,7 @@
 namespace OLMVY.Core.Tests.Audio;
 
 using FluentAssertions;
+using OLMVY.Audio.DSP;
 using OLMVY.Core.Analysis;
 using OLMVY.Core.Audio;
 using Xunit;

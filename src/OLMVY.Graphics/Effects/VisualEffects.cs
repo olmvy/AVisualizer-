@@ -3,6 +3,7 @@ namespace OLMVY.Graphics.Effects;
 using OLMVY.Core.Audio;
 using OLMVY.Core.Infrastructure;
 using OLMVY.Core.Visualization;
+using OLMVY.Graphics.Particles;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
 using System;

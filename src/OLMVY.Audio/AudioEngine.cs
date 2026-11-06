@@ -2,6 +2,7 @@ namespace OLMVY.Audio;
 
 using OLMVY.Core.Audio;
 using OLMVY.Core.Analysis;
+using OLMVY.Core.Infrastructure;
 using OLMVY.Core.Interfaces;
 using OLMVY.Audio.Playback;
 using OLMVY.Audio.Capture;
@@ -30,6 +31,7 @@ public sealed class AudioEngine : IAudioSourceService, IAudioAnalysisService, ID
     private readonly object _timerLock = new();
 
     public IAudioSourceService Active => _active;
+    public AudioSourceMode CurrentMode => _active.CurrentMode;
     public PlaybackState State => _active.State;
     public double PositionSeconds => _active.PositionSeconds;
     public double DurationSeconds => _active.DurationSeconds;
